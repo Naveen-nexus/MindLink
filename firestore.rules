@@ -1,0 +1,24 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "$uid === auth.uid",
+        ".write": "$uid === auth.uid"
+      }
+    },
+    "moods": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      "$moodId": {
+        ".validate": "newData.hasChildren(['userId', 'emotion', 'timestamp'])"
+      }
+    },
+    "communityPosts": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      "$postId": {
+        ".validate": "newData.hasChildren(['content', 'userId', 'timestamp'])"
+      }
+    }
+  }
+}
